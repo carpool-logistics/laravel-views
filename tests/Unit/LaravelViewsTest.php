@@ -3,10 +3,31 @@
 namespace LaravelViews\Test\Unit;
 
 use LaravelViews\Facades\LaravelViews;
+use LaravelViews\LaravelViewsServiceProvider;
 use LaravelViews\Test\TestCase;
 
 class LaravelViewsTest extends TestCase
 {
+    public function testPublishedAssetsMatchViteManifest(): void
+    {
+        $build = dirname(__DIR__, 2) . '/public/build/';
+        $manifest = json_decode(file_get_contents($build . 'manifest.json'), true, 512, JSON_THROW_ON_ERROR);
+        $paths = LaravelViewsServiceProvider::pathsToPublish(LaravelViewsServiceProvider::class, 'public');
+
+        $assets = [
+            'resources/js/app.js' => 'laravel-views.js',
+            'resources/scss/app.scss' => 'laravel-views.css',
+        ];
+
+        foreach ($assets as $entry => $name) {
+            $source = array_search(public_path('vendor/' . $name), $paths, true);
+
+            $this->assertIsString($source);
+            $this->assertFileExists($source);
+            $this->assertSame(realpath($build . $manifest[$entry]['file']), realpath($source));
+        }
+    }
+
     public function testRenderCssLinks()
     {
         $css = LaravelViews::css();

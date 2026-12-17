@@ -79,7 +79,7 @@ class LaravelViewsServiceProvider extends ServiceProvider
     private function publish()
     {
         $this->publishes([
-            __DIR__ . '/../public/build/assets/app-CteXkz6P.js' => public_path('vendor/laravel-views.js'),
+            __DIR__ . '/../public/build/assets/app-B8HiEXJz.js' => public_path('vendor/laravel-views.js'),
             __DIR__ . '/../public/build/assets/app-BtW5cAW6.css' => public_path('vendor/laravel-views.css'),
         ], 'public');
 
